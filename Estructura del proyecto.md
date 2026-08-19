@@ -3,14 +3,20 @@
 ## Árbol de carpetas
 
 ```
-php-redis/
+keel/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── bin/
 │   ├── migrate.php
-│   └── seed.php
+│   ├── seed.php
+│   └── make-migration.php
 ├── public/
 │   └── index.php
 ├── src/
 │   ├── Config/
+│   │   ├── Settings.php
+│   │   ├── config.php
 │   │   ├── container.php
 │   │   └── middleware.php
 │   ├── Controller/
@@ -20,6 +26,8 @@ php-redis/
 │   │   │   └── 2026_08_16_000001_create_users_table.php
 │   │   ├── Schema/
 │   │   │   ├── Blueprint.php
+│   │   │   ├── ColumnDefinition.php
+│   │   │   ├── ForeignKeyDefinition.php
 │   │   │   └── SchemaBuilder.php
 │   │   ├── Seed/
 │   │   │   ├── Seeder.php
@@ -29,6 +37,7 @@ php-redis/
 │   ├── DTO/
 │   │   └── LoginRequestDTO.php
 │   ├── Exception/
+│   │   ├── EmailAlreadyExistsException.php
 │   │   ├── InvalidCredentialsException.php
 │   │   ├── UserNotFoundException.php
 │   │   └── ValidationException.php
@@ -48,13 +57,16 @@ php-redis/
 │   ├── Service/
 │   │   ├── AuthService.php
 │   │   └── JwtService.php
-│   └── Validation/
-│       └── LoginValidator.php
+│   ├── Validation/
+│   │   └── LoginValidator.php
+│   └── helpers.php
 ├── tests/
 │   ├── Fake/
 │   │   └── FakeUserRepository.php
 │   ├── Integration/
 │   └── Unit/
+│       ├── Config/
+│       │   └── SettingsTest.php
 │       ├── LoginValidatorTest.php
 │       └── Service/
 │           └── AuthServiceTest.php
@@ -64,6 +76,7 @@ php-redis/
 ├── .env.example
 ├── composer.json
 ├── composer.lock
+├── phpstan.neon
 ├── phpunit.xml
 └── README.md
 ```
@@ -78,7 +91,7 @@ php-redis/
 
 | Carpeta | Qué guarda | Por qué existe separada |
 |---|---|---|
-| **`Config/`** | `container.php` (definiciones del contenedor DI) y `middleware.php` (qué middlewares globales corren) | Es la configuración de *arranque* de la app — cómo se conecta todo, no lógica de negocio |
+| **`Config/`** | `Settings.php` (acceso por dot-notation) + `config.php` (valores leídos de `.env`), `container.php` (definiciones del contenedor DI) y `middleware.php` (qué middlewares globales corren) | Es la configuración de *arranque* de la app — cómo se conecta todo, no lógica de negocio. Ver [Sistema de configuración](Sistema-de-configuracion) |
 | **`Controller/`** | Clases que reciben `Request`/`Response` (HTTP) y coordinan la llamada a Service/Validator | Es la única capa que "sabe" de HTTP — traduce entre el mundo web y la lógica interna |
 | **`Database/`** | Sistema de `Migration/` (esquema versionado), `Schema/` (Blueprint/SchemaBuilder) y `Seed/` (datos de prueba) | Versiona la estructura y el poblado de la BD igual que se versiona el código — reproducible en cualquier ambiente |
 | **`DTO/`** | Objetos simples y tipados que representan los datos de entrada de un endpoint (`LoginRequestDTO`) | Evita pasar arrays sueltos (`$data['email']`) entre capas — da tipos, autocompletado, y un solo lugar donde se "parsea" el request |

@@ -26,14 +26,14 @@ bin/
 
 ## Clase base `Seeder`
 
-Todo seeder extiende de `App\Database\Seed\Seeder`, que ya inicializa `$this->faker` (instancia de `Faker\Generator`) y recibe la conexión `PDO`:
+Todo seeder extiende de `Keel\Database\Seed\Seeder`, que ya inicializa `$this->faker` (instancia de `Faker\Generator`) y recibe la conexión `PDO`:
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-namespace App\Database\Seed;
+namespace Keel\Database\Seed;
 
 use Faker\Factory;
 use Faker\Generator;
@@ -59,7 +59,7 @@ abstract class Seeder
 
 declare(strict_types=1);
 
-namespace App\Database\Seed;
+namespace Keel\Database\Seed;
 
 class UserSeeder extends Seeder
 {
@@ -115,7 +115,7 @@ Corre los seeders en el orden definido (importante si hay dependencias entre tab
 
 declare(strict_types=1);
 
-namespace App\Database\Seed;
+namespace Keel\Database\Seed;
 
 use PDO;
 
@@ -172,4 +172,4 @@ $this->pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
 
 ---
 
-← [Sistema de migraciones](Sistema-de-migraciones) | [Home](Home) →
+← [Sistema de migraciones](Sistema-de-migraciones) | [Sistema de configuración](Sistema-de-configuracion) →

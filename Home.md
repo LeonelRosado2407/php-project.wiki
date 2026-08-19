@@ -26,5 +26,8 @@ composer seed
 - [Estructura del proyecto](Estructura-del-proyecto)
 - [Sistema de migraciones](Sistema-de-migraciones)
 - [Sistema de seeders](Sistema-de-seeders)
+- [Sistema de configuración](Sistema-de-configuracion)
 
-> Próximamente: Blueprint avanzado (índices, foreign keys, `ALTER TABLE`), extensión de blog/forum.
+> Próximamente: tests de integración reales, extensión de blog/forum.
+>
+> *(Blueprint avanzado — índices, foreign keys, `ALTER TABLE` — ya está implementado; falta documentarlo en una página aparte.)*
