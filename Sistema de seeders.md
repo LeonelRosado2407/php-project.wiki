@@ -1,6 +1,6 @@
 # Sistema de seeders
 
-Sistema propio de seeders con Faker, inspirado en el de Laravel, para poblar la base de datos con datos de prueba.
+Sistema propio de seeders con Faker, inspirado en el de Laravel, para poblar la base de datos con datos de prueba. Keel provee únicamente la clase base `Seeder` — los seeders concretos (`UserSeeder`, `DatabaseSeeder`, etc.) y el CLI que los invoca son responsabilidad de cada app consumidora, no del framework.
 
 ## Requisitos
 
@@ -8,21 +8,20 @@ Sistema propio de seeders con Faker, inspirado en el de Laravel, para poblar la 
 composer require --dev fakerphp/faker
 ```
 
-## Estructura
+## Estructura (dentro del framework)
 
 ```
 src/Database/
 ├── Migration/
 ├── Schema/
 ├── Seed/
-│   ├── Seeder.php              # clase base abstracta
-│   ├── UserSeeder.php
-│   └── DatabaseSeeder.php      # corre todos los seeders en orden
+│   └── Seeder.php              # clase base abstracta, la única pieza que provee el framework
 └── Migrator.php
 bin/
-├── migrate.php
-└── seed.php                    # CLI de entrada
+└── migrate.php
 ```
+
+Una app consumidora agrega sus propios `Seed/UserSeeder.php`, `Seed/DatabaseSeeder.php` y un `bin/seed.php` que los orquesta, todos extendiendo/usando la clase base `Seeder` de Keel.
 
 ## Clase base `Seeder`
 
@@ -52,7 +51,7 @@ abstract class Seeder
 }
 ```
 
-## Ejemplo de seeder
+## Ejemplo de seeder (código de la app, no del framework)
 
 ```php
 <?php
@@ -106,9 +105,9 @@ class UserSeeder extends Seeder
 
 El locale (idioma/región de los datos generados) se configura en `Factory::create('es_MX')` dentro de `Seeder.php`.
 
-## `DatabaseSeeder` — orquestador
+## `DatabaseSeeder` — orquestador (también código de la app)
 
-Corre los seeders en el orden definido (importante si hay dependencias entre tablas):
+Corre los seeders en el orden definido (importante si hay dependencias entre tablas). Cada app define el suyo, con sus propios seeders:
 
 ```php
 <?php
@@ -138,6 +137,8 @@ class DatabaseSeeder
 ```
 
 ## Comandos disponibles
+
+`composer seed` no viene del framework — cada app lo agrega en su propio `composer.json`, apuntando a su propio `bin/seed.php`:
 
 ```bash
 # Corre todos los seeders (vía DatabaseSeeder)

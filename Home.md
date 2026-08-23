@@ -1,24 +1,22 @@
-# php
+# Keel
 
 **Autor:** Leonel Rosado
 
 ## Objetivo
 
-Proyecto para reforzar conocimientos de PHP y cómo se estructura un proyecto serio. Es una API REST construida con Slim4, sin ningún framework "todo en uno" — el contenedor de dependencias, el sistema de migraciones y el de seeders están hechos a mano para entender qué hace Laravel (y frameworks similares) por debajo.
+Keel es un framework PHP construido desde cero sobre Slim4, sin ningún framework "todo en uno" — el contenedor de dependencias, el sistema de migraciones, el de seeders y el mecanismo de roles/permisos están hechos a mano para entender qué hace Laravel (y frameworks similares) por debajo. Se consume como dependencia de Composer en una app; no expone rutas HTTP ni un punto de entrada propio.
 
 ## Requisitos del sistema
 
 - PHP >= 8.2
-- MySQL >= 8.0 (o MariaDB >= 10.6)
+- MySQL >= 8.0 (o MariaDB >= 10.6), para las apps que usen el Migrator/Schema
 - Composer >= 2.x
 
-## Instalación rápida
+## Instalación rápida (como dependencia)
 
 ```bash
-composer install
-cp .env.example .env
-composer migrate up
-composer seed
+composer config repositories.keel vcs https://github.com/LeonelRosado2407/keel-php.git
+composer require leonel/keel:^0.1
 ```
 
 ## Páginas de esta Wiki
